@@ -1,0 +1,45 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+publish/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+BenchmarkDotNet.Artifacts/
+
+# Android / Gradle / JetBrains
+AndroidClient/.gradle/
+AndroidClient/build/
+AndroidClient/app/build/
+AndroidClient/.idea/
+AndroidClient/.kotlin/
+AndroidClient/local.properties
+*.apk
+*.ap_
+*.aab
+*.dex
+.cxx/
+
+# Security, keys, DPAPI credentials & runtime logs (NEVER commit)
+*.dpapi
+*.pfx
+*.p12
+*.p8
+*.key
+*.pem
+*.jks
+*.keystore
+*.log
+logs/
+.env
+.env.*
+secrets.*
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

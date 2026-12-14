@@ -1,0 +1,16 @@
+* text=auto
+
+# Keep Windows PowerShell and Batch scripts CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Keep Gradle/Unix shell scripts LF
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Binary assets
+*.jar binary
+*.png binary
+*.jpg binary
+*.ico binary

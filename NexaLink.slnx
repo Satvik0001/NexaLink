@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/ConnectivityPoc/">
+    <Project Path="ConnectivityPoc/NexaLink.ConnectivityPoc.csproj" />
+  </Folder>
+  <Folder Name="/NativeMedia/">
+    <Project Path="NativeMedia/NexaLink.NativeMedia.csproj" />
+  </Folder>
+  <Folder Name="/Security/">
+    <Project Path="Security/NexaLink.Security.csproj" />
+  </Folder>
+  <Folder Name="/SharedProtocol/">
+    <Project Path="SharedProtocol/NexaLink.SharedProtocol.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/NexaLink.Tests.csproj" />
+  </Folder>
+  <Folder Name="/WindowsHost/">
+    <Project Path="WindowsHost/NexaLink.WindowsHost.csproj" />
+  </Folder>
+</Solution>

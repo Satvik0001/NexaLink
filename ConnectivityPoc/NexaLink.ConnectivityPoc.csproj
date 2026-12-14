@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>NexaLink.ConnectivityPoc</RootNamespace>
+    <AssemblyName>NexaLink.ConnectivityPoc</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SharedProtocol\NexaLink.SharedProtocol.csproj" />
+    <ProjectReference Include="..\Security\NexaLink.Security.csproj" />
+  </ItemGroup>
+</Project>

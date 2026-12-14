@@ -1,0 +1,55 @@
+name: NexaLink CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  windows-build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore & Build Solution (Release)
+        run: dotnet build NexaLink.slnx -c Release
+
+      - name: Run Unit & Security Tests (Headless-Compatible)
+        # Skip live display capture / hardware MFT tests on headless CI VMs without physical monitors
+        run: >
+          dotnet test Tests\NexaLink.Tests.csproj -c Release --no-build
+          --filter "FullyQualifiedName!~DxgiDesktopCapturer&FullyQualifiedName!~HardwareOrSoftwareH264Encoder"
+          --logger "console;verbosity=normal"
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle Caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK
+        working-directory: AndroidClient
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexaLink-Android-Debug-APK
+          path: AndroidClient/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
